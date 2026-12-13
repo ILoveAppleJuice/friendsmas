@@ -1,0 +1,28 @@
+{
+
+     "config": {
+        "categories": {
+            "Entrees": {
+                "goal": 2
+            },
+            "Sides": {
+                "goal": 6
+            },
+            "Desserts/Drinks": {
+                "goal": 2
+            }
+        }
+    },
+    "signup_list": {
+        "Entrees": [],
+        "Sides": [],
+        "Desserts/Drinks": [
+            {
+                "PersonIndex": "6",
+                "Title": "Pumpkin spice cake rolls",
+                "Description": "Rolls made out of pumpkin spice cake ( with cream cheese frosting)",
+                "Timestamp": "11/16/2024, 20:36:58"
+            }
+        ]
+    }
+}
