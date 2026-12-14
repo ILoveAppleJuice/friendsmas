@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 130">
+  <defs>
+    <path id="leaf" stroke="#173111" stroke-width="2" stroke-linejoin="round"
+      d="M0 0 C5 -4 8 -10 14 -8 C18 -12 22 -11 26 -8 C31 -12 35 -11 39 -7 C44 -10 48 -9 52 -5 C55 -6 58 -3 60 0 C58 3 55 6 52 5 C48 9 44 10 39 7 C35 11 31 12 26 8 C22 11 18 12 14 8 C8 10 5 4 0 0Z"/>
+    <g id="vein"><path d="M3 0 Q30 -1.5 55 0" fill="none" stroke="#173111" stroke-width="1.4"/></g>
+    <g id="berries" stroke="#4d1010" stroke-width="1">
+      <circle cx="0" cy="0" r="4.6" fill="#b8323b"/>
+      <circle cx="8" cy="2" r="4.6" fill="#c33a42"/>
+      <circle cx="3" cy="8" r="4.6" fill="#a92a33"/>
+      <circle cx="-1.5" cy="-1.5" r="1.3" fill="#fff" stroke="none" opacity=".7"/>
+      <circle cx="6.5" cy=".5" r="1.3" fill="#fff" stroke="none" opacity=".7"/>
+    </g>
+    <g id="side">
+      <path d="M-10 30 C60 72 120 70 186 46" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(4 36) rotate(-150) scale(.7)"><use xlink:href="#leaf" fill="#4e7d36"/><use xlink:href="#vein"/></g>
+      <g transform="translate(14 40) rotate(40) scale(.75)"><use xlink:href="#leaf" fill="#2f5a24"/><use xlink:href="#vein"/></g>
+      <g transform="translate(44 54) rotate(-140) scale(.72)"><use xlink:href="#leaf" fill="#5f8f45"/><use xlink:href="#vein"/></g>
+      <g transform="translate(52 58) rotate(30) scale(.78)"><use xlink:href="#leaf" fill="#3d6b2c"/><use xlink:href="#vein"/></g>
+      <g transform="translate(88 64) rotate(-130) scale(.72)"><use xlink:href="#leaf" fill="#2f5a24"/><use xlink:href="#vein"/></g>
+      <g transform="translate(96 66) rotate(25) scale(.74)"><use xlink:href="#leaf" fill="#5f8f45"/><use xlink:href="#vein"/></g>
+      <g transform="translate(132 60) rotate(-120) scale(.7)"><use xlink:href="#leaf" fill="#4e7d36"/><use xlink:href="#vein"/></g>
+      <g transform="translate(140 60) rotate(15) scale(.72)"><use xlink:href="#leaf" fill="#2f5a24"/><use xlink:href="#vein"/></g>
+      <g transform="translate(166 52) rotate(-110) scale(.6)"><use xlink:href="#leaf" fill="#5f8f45"/><use xlink:href="#vein"/></g>
+      <use xlink:href="#berries" x="28" y="44"/>
+      <use xlink:href="#berries" x="72" y="60"/>
+      <use xlink:href="#berries" x="116" y="62"/>
+      <use xlink:href="#berries" x="156" y="52"/>
+    </g>
+  </defs>
+
+  <use xlink:href="#side"/>
+  <g transform="translate(400 0) scale(-1 1)"><use xlink:href="#side"/></g>
+
+  <!-- bow -->
+  <g stroke="#3a0d0d" stroke-width="2.2" stroke-linejoin="round" fill="#b3373a">
+    <path d="M196 50 L174 104 L184 98 L190 112 L206 54Z"/>
+    <path d="M204 50 L226 104 L216 98 L210 112 L194 54Z"/>
+    <path d="M200 44 C176 12 148 14 152 36 C156 58 182 58 200 44Z"/>
+    <path d="M200 44 C224 12 252 14 248 36 C244 58 218 58 200 44Z"/>
+    <path d="M200 44 C186 32 168 28 164 36" fill="none" stroke-width="1.6"/>
+    <path d="M200 44 C214 32 232 28 236 36" fill="none" stroke-width="1.6"/>
+    <rect x="191" y="33" width="18" height="21" rx="6" fill="#c2444a"/>
+  </g>
+</svg>

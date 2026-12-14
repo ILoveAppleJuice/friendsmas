@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{#
+  Everyone's preferences.  Route: render_template("people.html")
+  Script: static/js/people.js (loads GET /api/people)
+  The <template> below is one person's card; people.js copies it per person.
+#}
+{% from "_macros.html" import avatar %}
+{% block title %}People · Friendsmas{% endblock %}
+{% block body_class %}people{% endblock %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/people.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<header class="people__head">
+    <img src="{{ url_for('static', filename='images/candycanes.png') }}" width="95" height="84" alt="">
+    <h1>People</h1>
+    <img src="{{ url_for('static', filename='images/gingerbread.png') }}" width="83" height="97" alt="">
+</header>
+
+<div class="people__list" id="people-list">
+    <p class="empty">Loading…</p>
+</div>
+
+<template id="person-template">
+    <article class="person">
+        {{ avatar('person__avatar') }}
+        <h2 class="person__name">
+            <span data-field="name"></span>
+            <span class="tag" data-field="you" hidden>you</span>
+        </h2>
+        <div class="person__body">
+            <div data-field="prefs"></div>
+            <p class="person__note" data-field="note" hidden>I'm too broke for secret santa</p>
+        </div>
+    </article>
+</template>
+{% endblock %}

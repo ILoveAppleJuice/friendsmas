@@ -1,0 +1,88 @@
+{# Shared bits used across pages. Import with:
+   {% from "_macros.html" import avatar, globe_art %}
+   (The preferences list is built in JS now: renderPrefs() in static/js/common.js.) #}
+
+{# Round sky-and-hills placeholder picture #}
+{% macro avatar(class='') -%}
+<span class="avatar {{ class }}" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+        <g fill="#fff">
+            <circle cx="42" cy="31" r="9"/>
+            <circle cx="54" cy="26" r="12"/>
+            <circle cx="66" cy="32" r="8"/>
+            <rect x="34" y="30" width="40" height="10" rx="5"/>
+        </g>
+        <path d="M0 70 Q30 52 62 66 T100 64 V100 H0Z" fill="#c9df7e"/>
+        <path d="M0 84 Q40 66 100 76 V100 H0Z" fill="#8ea61a"/>
+    </svg>
+</span>
+{%- endmacro %}
+
+
+{# The snow globe drawing. The frosted layer (.globe__frost) fades away on reveal. #}
+{% macro globe_art() -%}
+<svg viewBox="0 0 240 250" aria-hidden="true">
+    <defs>
+        <linearGradient id="globe-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b9e3fa"/>
+            <stop offset=".75" stop-color="#effaff"/>
+        </linearGradient>
+        <radialGradient id="globe-shine" cx=".3" cy=".22" r=".7">
+            <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+            <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="globe-frost" cx=".5" cy=".4" r=".6">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#dfe9f2"/>
+        </radialGradient>
+        <clipPath id="globe-clip"><circle cx="120" cy="100" r="92"/></clipPath>
+    </defs>
+
+    <!-- stand -->
+    <ellipse cx="120" cy="226" rx="86" ry="17" fill="#9e2028"/>
+    <path d="M54 186 C50 204 44 214 36 226 H204 C196 214 190 204 186 186 Z" fill="#b8282f"/>
+    <g fill="none" stroke="#8c1c23" stroke-width="2" opacity=".55" stroke-linecap="round">
+        <path d="M70 192 C68 206 62 216 58 224"/>
+        <path d="M95 194 C94 208 92 216 90 226"/>
+        <path d="M145 194 C146 208 148 216 150 226"/>
+        <path d="M170 192 C172 206 178 216 182 224"/>
+    </g>
+    <ellipse cx="120" cy="186" rx="68" ry="12" fill="#c43a40"/>
+    <ellipse cx="120" cy="182" rx="62" ry="9" fill="#eceff1"/>
+
+    <!-- glass -->
+    <circle cx="120" cy="100" r="101" fill="#a8cdef"/>
+    <g clip-path="url(#globe-clip)">
+        <rect x="20" y="0" width="200" height="200" fill="url(#globe-sky)"/>
+        <g fill="#fff">
+            <circle cx="104" cy="52" r="14"/>
+            <circle cx="122" cy="44" r="19"/>
+            <circle cx="140" cy="54" r="12"/>
+            <rect x="92" y="52" width="58" height="15" rx="7.5"/>
+        </g>
+        <path d="M20 148 Q70 128 120 140 T220 136 V200 H20Z" fill="#c9df7e"/>
+        <path d="M20 170 Q90 146 220 158 V200 H20Z" fill="#8ea61a"/>
+        <g fill="#fff" opacity=".9">
+            <circle class="globe__flake" cx="60" cy="20" r="2.2" style="animation-duration:7s"/>
+            <circle class="globe__flake" cx="90" cy="10" r="1.6" style="animation-duration:9s;animation-delay:-3s"/>
+            <circle class="globe__flake" cx="150" cy="0" r="2" style="animation-duration:8s;animation-delay:-5s"/>
+            <circle class="globe__flake" cx="180" cy="30" r="1.8" style="animation-duration:10s;animation-delay:-2s"/>
+            <circle class="globe__flake" cx="120" cy="15" r="1.4" style="animation-duration:6.5s;animation-delay:-4s"/>
+            <circle class="globe__flake" cx="40" cy="40" r="1.6" style="animation-duration:8.5s;animation-delay:-6s"/>
+            <circle class="globe__flake" cx="200" cy="10" r="1.5" style="animation-duration:7.5s;animation-delay:-1s"/>
+        </g>
+        <g class="globe__frost">
+            <circle cx="120" cy="100" r="92" fill="url(#globe-frost)" opacity=".97"/>
+            <g fill="#c8d9e8">
+                <circle cx="80" cy="60" r="3"/><circle cx="150" cy="48" r="2.5"/>
+                <circle cx="170" cy="110" r="3"/><circle cx="60" cy="130" r="2.5"/>
+                <circle cx="130" cy="160" r="2"/><circle cx="100" cy="150" r="3"/>
+            </g>
+            <text x="120" y="122" text-anchor="middle" font-family="Fraunces, Georgia, serif"
+                  font-weight="900" font-size="72" fill="#b9cde0">?</text>
+        </g>
+    </g>
+    <circle cx="120" cy="100" r="94.5" fill="none" stroke="#3f8fc6" stroke-width="5"/>
+    <circle cx="120" cy="100" r="92" fill="url(#globe-shine)"/>
+</svg>
+{%- endmacro %}

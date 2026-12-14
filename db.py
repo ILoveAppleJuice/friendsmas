@@ -10,15 +10,22 @@ class db():
         self.file_name = file_name
         self._path = f'./data/{file_name}.json'
 
-        with open(self._path, 'r') as file:
-            self._data:dict = json.load(file)
+        self.reload()
 
         if template_name:
             self.reconcile(template_name)
 
 
+    def reload(self):
+        """Re-read the file from disk, to pick up changes made by another
+        process (e.g. running the Secret Santa draw from a separate script)."""
+        # utf-8 to match save(); Windows would otherwise read it as cp1252
+        with open(self._path, 'r', encoding='utf-8') as file:
+            self._data:dict = json.load(file)
+
+
     def reconcile(self, template_name):
-        with open(f'./data/templates/{template_name}.json', 'r') as file:
+        with open(f'./data/templates/{template_name}.json', 'r', encoding='utf-8') as file:
             template = json.load(file)
             for k in template:
                 if not self._data.get(k):

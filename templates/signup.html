@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{#
+  Sign up page.  Route: render_template("signup.html", questions=load_questions())
+  Script: static/js/signup.js
+
+  The Secret Santa questions come from preferences.json (see load_questions()
+  in app.py). They only show once "I'm in for Secret Santa" is switched on.
+  Each answer field is named "q:<question text>"; signup.js strips the "q:".
+#}
+{% block title %}Sign Up · Friendsmas{% endblock %}
+{% block body_class %}signup{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/signup.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<form class="sheet" id="signup-form">
+    <h1 class="sheet__title">Sign Up</h1>
+
+    <p class="flash" data-field="error" hidden></p>
+
+    <div class="field">
+        <label class="toggle">
+            <span>I'm in for Secret Santa</span>
+            <input type="checkbox" name="ss_participant">
+        </label>
+        <p class="field__note">Not doing gifts? Leave this off and you can still sign up to bring food.</p>
+    </div>
+
+    <div class="field">
+        <label class="field__label" for="name">Your Name</label>
+        <input class="input" id="name" name="name" type="text"
+               autocomplete="username" autocapitalize="words" required>
+    </div>
+
+    <div class="questions" id="questions" hidden>
+        {% for q in questions %}
+        {% set field_name = 'q:' ~ q.question %}
+
+        {% if q.options %}
+        <fieldset class="field">
+            <legend class="field__label">{{ q.question }}</legend>
+            <div class="choice">
+                {% for option in q.options %}
+                <label><input type="radio" name="{{ field_name }}" value="{{ option }}"><span>{{ option }}</span></label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        {% else %}
+        <div class="field">
+            <label class="field__label" for="q{{ loop.index }}">{{ q.question }}</label>
+            {% if q.long %}
+            <textarea class="input" id="q{{ loop.index }}" name="{{ field_name }}" rows="3"
+                      maxlength="300" placeholder="{{ q.placeholder or '' }}"></textarea>
+            {% else %}
+            <input class="input" id="q{{ loop.index }}" name="{{ field_name }}" type="text"
+                   maxlength="300" placeholder="{{ q.placeholder or '' }}">
+            {% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <button class="btn btn--pine btn--block sheet__submit" type="submit">Join Friendsmas</button>
+    <p class="sheet__alt">Already signed up? <a href="/">Log in</a></p>
+</form>
+{% endblock %}

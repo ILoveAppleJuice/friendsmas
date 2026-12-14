@@ -1,6 +1,5 @@
 {
-
-     "config": {
+    "config": {
         "categories": {
             "Entrees": {
                 "goal": 2
@@ -14,14 +13,30 @@
         }
     },
     "signup_list": {
-        "Entrees": [],
+        "Entrees": [
+            {
+                "id": "ab466f87-ccbb-4f4a-ad24-7fbc73495a44",
+                "PersonId": "1b3c42de-59ab-4527-8368-bcdf74c8435c",
+                "Title": "Turkey ham and sandwich",
+                "Description": "This is a test",
+                "Timestamp": "12/14/2026, 01:22:43"
+            },
+            {
+                "id": "6bfacfb8-85bb-47c2-b1bc-1fd8abed5744",
+                "PersonId": "1b3c42de-59ab-4527-8368-bcdf74c8435c",
+                "Title": "Blah",
+                "Description": "",
+                "Timestamp": "12/14/2026, 01:23:00"
+            }
+        ],
         "Sides": [],
         "Desserts/Drinks": [
             {
-                "PersonIndex": "6",
-                "Title": "Pumpkin spice cake rolls",
-                "Description": "Rolls made out of pumpkin spice cake ( with cream cheese frosting)",
-                "Timestamp": "11/16/2024, 20:36:58"
+                "id": "87a54525-c689-49ea-9950-fc6dba266993",
+                "PersonId": "46b005db-6c0c-4484-9eb0-a8d59d0e0d40",
+                "Title": "bruh",
+                "Description": "umm",
+                "Timestamp": "12/14/2026, 01:11:24"
             }
         ]
     }

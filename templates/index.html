@@ -1,11 +1,28 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
+{#
+  Front page: Sign Up / Log In.  Route: render_template("index.html")
+  Script: static/js/landing.js
+#}
+{% block title %}Friendsmas{% endblock %}
+{% block body_class %}landing{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/landing.js') }}" defer></script>{% endblock %}
 
-<html>
-    <head>
-        <title>bruh</title>
-    </head>
+{% block content %}
+<header class="hero">
+    <img class="hero__img" src="{{ url_for('static', filename='images/cat.webp') }}" alt="">
+    <h1 class="hero__title">Friendsmas</h1>
+    <p class="hero__when">Tyler’s House&nbsp;; 12/23/26&nbsp;; 12:00 pm</p>
+</header>
 
-    <body>
-        
-    </body>
-</html>
+<section class="menu-card">
+    <a class="pill pill--blush" href="/signup">Sign Up</a>
+
+    <form class="login" id="login-form">
+        <label class="login__label" for="login-name">Your name?</label>
+        <input class="login__input" id="login-name" name="name" type="text"
+               placeholder="My name is" autocomplete="username" autocapitalize="words" required>
+        <p class="flash" data-field="error" hidden></p>
+        <button class="pill pill--leaf" type="submit">Log In</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{#
+  Food sign-up board.  Route: render_template("food.html")
+  Script: static/js/food.js (loads GET /api/food and re-checks every 15 seconds)
+
+  The <template> elements below are the HTML for one category and one dish.
+  food.js copies them and fills in the [data-field] parts, so to change how a
+  card looks, edit it here.
+#}
+{% from "_macros.html" import avatar %}
+{% block title %}Food · Friendsmas{% endblock %}
+{% block body_class %}food{% endblock %}
+{% block nav %}{% include "_nav.html" %}{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/food.js') }}" defer></script>{% endblock %}
+
+{% block content %}
+<h1 class="food__title">Food</h1>
+
+<div id="courses" aria-live="polite">
+    <p class="food__status">Loading…</p>
+</div>
+
+{# ---------- One category ---------- #}
+<template id="course-template">
+    <section class="course">
+        <header class="course__head">
+            <h2 data-field="name"></h2>
+            <span class="course__count" data-field="count"></span>
+        </header>
+        <div data-field="dishes"></div>
+        <p class="course__empty" data-field="empty">Nothing yet. Be the first!</p>
+        <button type="button" class="btn btn--pine course__add" data-field="add">Sign Up</button>
+    </section>
+</template>
+
+{# ---------- One dish ---------- #}
+<template id="dish-template">
+    <article class="dish">
+        <div class="dish__top">
+            {{ avatar('dish__avatar') }}
+            <p class="dish__who"><strong data-field="who"></strong> is bringing…</p>
+        </div>
+        <h3 class="dish__title" data-field="title"></h3>
+        <p class="dish__desc" data-field="desc"></p>
+        <div class="dish__remove">
+            <button type="button" class="btn btn--blush btn--sm" data-field="remove">Remove</button>
+        </div>
+    </article>
+</template>
+
+{# ---------- "Bring something" pop-up ---------- #}
+<dialog class="dish-dialog" id="dish-dialog">
+    <form id="dish-form">
+        <h2 class="dish-dialog__title">Sign up for: <span data-field="category"></span></h2>
+        <input type="hidden" name="category" value="">
+
+        <div class="field">
+            <label class="field__label" for="dish-title">What are you bringing:</label>
+            <input class="input" id="dish-title" name="title" type="text" required maxlength="60">
+        </div>
+        <div class="field">
+            <label class="field__label" for="dish-desc">Description</label>
+            <textarea class="input" id="dish-desc" name="description" rows="3" maxlength="200"
+                      placeholder="Ingredients, allergens, how much…"></textarea>
+        </div>
+
+        <p class="flash" data-field="error" hidden></p>
+
+        <div class="dish-dialog__actions">
+            <button class="btn btn--ghost" type="button" data-close>Cancel</button>
+            <button class="btn btn--pine" type="submit">Add it</button>
+        </div>
+    </form>
+</dialog>
+{% endblock %}

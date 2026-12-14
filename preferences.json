@@ -1,3 +1,12 @@
 [
-    "food"
+    {"question": "Salty or sweet?", "options": ["Salty", "Sweet"]},
+    "Favorite drink?",
+    "Favorite candy?",
+    "Favorite snack?",
+    "Favorite color?",
+    "Favorite Scent...?",
+    "Hobby/sports?",
+    "book/movie/tv show?",
+    "Need more of?",
+    {"question": "Other", "long": true, "placeholder": "other stuff you like/allergies"}
 ]

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 110 130">
+  <defs>
+    <g id="cane" fill="none" stroke-width="11">
+      <path d="M44 122 V40 A17 17 0 0 0 10 40 V48" stroke="#b9474a" stroke-width="15" stroke-linecap="round"/>
+      <path d="M44 122 V40 A17 17 0 0 0 10 40 V48" stroke="#fdf6f0" stroke-linecap="round"/>
+      <path d="M44 122 V40 A17 17 0 0 0 10 40 V48" stroke="#e0625f" stroke-dasharray="6 8"/>
+    </g>
+  </defs>
+  <use xlink:href="#cane" transform="rotate(-10 30 70)"/>
+  <use xlink:href="#cane" transform="translate(44 2) rotate(12 30 70)"/>
+</svg>
