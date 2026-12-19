@@ -58,6 +58,22 @@ function showError(el, message) {
 }
 
 
+/* ---------- Profile pictures ---------- */
+
+/* Put a photo in a round .avatar (from the avatar() macro). With no photo,
+   or if it fails to load, the sky-and-hills picture stays. */
+function setAvatar(avatar, photoUrl) {
+    if (!avatar || !photoUrl) return;
+    const placeholder = avatar.innerHTML;
+    const img = document.createElement("img");
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = photoUrl;
+    img.addEventListener("error", () => { avatar.innerHTML = placeholder; });
+    avatar.replaceChildren(img);
+}
+
+
 /* ---------- Preferences list ---------- */
 
 /* Build a <dl class="prefs"> from a preferences object.

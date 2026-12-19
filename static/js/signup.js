@@ -4,7 +4,8 @@
     const form = document.getElementById("signup-form");
     const error = field(form, "error");
     const submit = form.querySelector('[type="submit"]');
-    const santa = form.elements.ss_participant;
+    // No switch once the draw has happened (signup.html leaves it out)
+    const santa = form.elements.ss_participant || { checked: false, addEventListener() {} };
     const questions = document.getElementById("questions");
 
     // Questions only show when the switch is on. Run once at the start too,

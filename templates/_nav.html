@@ -1,7 +1,8 @@
+{% from "_macros.html" import SECRET_SANTA %}
 <nav class="topnav">
     <a class="topnav__brand" href="/home">Friendsmas</a>
     <div class="topnav__links">
-        <a href="/home" {% if request.path == '/home' %}aria-current="page"{% endif %}>My Santa</a>
+        <a href="/home" {% if request.path == '/home' %}aria-current="page"{% endif %}>{{ "My Santa" if SECRET_SANTA else "Home" }}</a>
         <a href="/people" {% if request.path == '/people' %}aria-current="page"{% endif %}>People</a>
         <a href="/food" {% if request.path == '/food' %}aria-current="page"{% endif %}>Food</a>
     </div>

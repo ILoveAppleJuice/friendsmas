@@ -3,6 +3,7 @@
   Front page: Sign Up / Log In.  Route: render_template("index.html")
   Script: static/js/landing.js
 #}
+{% from "_macros.html" import party_line %}
 {% block title %}Friendsmas{% endblock %}
 {% block body_class %}landing{% endblock %}
 {% block scripts %}<script src="{{ url_for('static', filename='js/landing.js') }}" defer></script>{% endblock %}
@@ -11,18 +12,23 @@
 <header class="hero">
     <img class="hero__img" src="{{ url_for('static', filename='images/cat.webp') }}" alt="">
     <h1 class="hero__title">Friendsmas</h1>
-    <p class="hero__when">Tyler’s House&nbsp;; 12/23/26&nbsp;; 12:00 pm</p>
+    <p class="hero__when">{{ party_line() }}</p>
 </header>
 
+{# Starts with just Sign Up and Log In. Tapping Log In hides Sign Up and
+   shows the name box; Back undoes that. (landing.js) #}
 <section class="menu-card">
-    <a class="pill pill--blush" href="/signup">Sign Up</a>
+    <a class="pill pill--blush" id="signup-link" href="/signup">Sign Up</a>
 
     <form class="login" id="login-form">
-        <label class="login__label" for="login-name">Your name?</label>
-        <input class="login__input" id="login-name" name="name" type="text"
-               placeholder="My name is" autocomplete="username" autocapitalize="words" required>
-        <p class="flash" data-field="error" hidden></p>
+        <div class="login__fields" data-field="fields" hidden>
+            <label class="login__label" for="login-name">Your name?</label>
+            <input class="login__input" id="login-name" name="name" type="text"
+                   placeholder="My name is" autocomplete="username" autocapitalize="words" required>
+            <p class="flash" data-field="error" hidden></p>
+        </div>
         <button class="pill pill--leaf" type="submit">Log In</button>
+        <button class="login__back" type="button" data-field="back" hidden>← Back</button>
     </form>
 </section>
 {% endblock %}

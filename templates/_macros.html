@@ -2,6 +2,32 @@
    {% from "_macros.html" import avatar, globe_art %}
    (The preferences list is built in JS now: renderPrefs() in static/js/common.js.) #}
 
+{# ---- The party: change these and the front page and Home both update ---- #}
+{% set PARTY_PLACE = "Tyler’s House" %}
+{% set PARTY_DATE = "12/22/26" %}
+{% set PARTY_TIME = "4:00 pm" %}
+
+{# ---- The gift game ----
+   SECRET_SANTA = false shows White Elephant everywhere instead. It only hides
+   the Secret Santa parts of the pages: the data and the backend are untouched,
+   so set it back to true to bring them back. #}
+{% set SECRET_SANTA = false %}
+{% set GIFT_BUDGET = "$20–25" %}
+
+{# One line, for the front page: Tyler’s House ; 12/22/26 ; 4:00 pm #}
+{% macro party_line() -%}
+{{ PARTY_PLACE }}&nbsp;; {{ PARTY_DATE }}&nbsp;; {{ PARTY_TIME }}
+{%- endmacro %}
+
+{# Three labelled parts, for Home #}
+{% macro party_details() -%}
+<dl class="party">
+    <div><dt>Where</dt><dd>{{ PARTY_PLACE }}</dd></div>
+    <div><dt>When</dt><dd>{{ PARTY_DATE }}</dd></div>
+    <div><dt>Time</dt><dd>{{ PARTY_TIME }}</dd></div>
+</dl>
+{%- endmacro %}
+
 {# Round sky-and-hills placeholder picture #}
 {% macro avatar(class='') -%}
 <span class="avatar {{ class }}" aria-hidden="true">
@@ -62,6 +88,9 @@
         </g>
         <path d="M20 148 Q70 128 120 140 T220 136 V200 H20Z" fill="#c9df7e"/>
         <path d="M20 170 Q90 146 220 158 V200 H20Z" fill="#8ea61a"/>
+        {# their profile picture, filled in by home.js; covers the sky scene when there is one #}
+        <image class="globe__photo" x="28" y="8" width="184" height="184"
+               preserveAspectRatio="xMidYMid slice" hidden/>
         <g fill="#fff" opacity=".9">
             <circle class="globe__flake" cx="60" cy="20" r="2.2" style="animation-duration:7s"/>
             <circle class="globe__flake" cx="90" cy="10" r="1.6" style="animation-duration:9s;animation-delay:-3s"/>

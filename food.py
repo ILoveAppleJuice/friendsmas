@@ -7,6 +7,28 @@ DATA_TEMPLATE = "foodtemplate"
 
 food_db = db(DATA_FILE,DATA_TEMPLATE)
 
+
+def sync_categories():
+    """The categories in config are the real list (the page draws those).
+    Makes sure each one has a dish list, and removes EMPTY lists for
+    categories that aren't in config anymore, e.g. after renaming one.
+    A list with dishes in it is never removed."""
+    data = food_db.get_data()
+    categories = data.setdefault("config", {}).setdefault("categories", {})
+    lists = data.setdefault("signup_list", {})
+    changed = False
+    for name in categories:
+        if name not in lists:
+            lists[name] = []
+            changed = True
+    for name in [n for n in lists if n not in categories and not lists[n]]:
+        del lists[name]
+        changed = True
+    if changed:
+        food_db.save()
+
+sync_categories()
+
 MAX_TITLE = 60
 MAX_DESCRIPTION = 200
 
@@ -25,7 +47,7 @@ def get_food_data():
     return food_db.get_data()
 
 def get_categories():
-    return list(get_food_data()["signup_list"].keys())
+    return list(get_food_data()["config"]["categories"].keys())
 
 
 def add_dish(person_id, category, title, description=""):
@@ -35,7 +57,7 @@ def add_dish(person_id, category, title, description=""):
     title = str(title or "").strip()
     description = str(description or "").strip()
 
-    if category not in signup_list:
+    if category not in get_categories():
         raise ValueError("That category doesn't exist.")
     if not title:
         raise ValueError("Say what you're bringing.")

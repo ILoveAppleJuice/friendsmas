@@ -1,6 +1,8 @@
 /* People page: one card per person with their preferences. */
 (() => {
     const list = document.getElementById("people-list");
+    // Off in a White Elephant year (SECRET_SANTA in _macros.html): no preferences shown
+    const santaYear = list.dataset.santa === "on";
 
     function message(text) {
         const p = document.createElement("p");
@@ -18,9 +20,11 @@
         list.replaceChildren(...people.map((person) => {
             const card = cloneTemplate("person-template");
             card.id = `person-${person.id}`; // so /people#person-<id> can find it
+            setAvatar(card.querySelector(".avatar"), person.photo);
             field(card, "name").textContent = person.name;
             field(card, "you").hidden = person.id !== me;
             const sittingOut = person.ss_participant === false;
+            if (!santaYear) return card;
             if (!sittingOut) field(card, "prefs").replaceChildren(renderPrefs(person.preferences, true));
             field(card, "note").hidden = !sittingOut;
             return card;

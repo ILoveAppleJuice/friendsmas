@@ -1,15 +1,40 @@
 """Web layer only: pages, the JSON API, sessions and status codes.
 The actual logic lives in users.py, secretsanta.py and food.py."""
 from functools import wraps
+import mimetypes
+import os
+import secrets
 
 from flask import Flask, render_template, redirect, request, jsonify, session
 
+import db
 import secretsanta
 import food
 import users
 
+# Windows doesn't always know .webp, and would serve those photos as a generic download
+mimetypes.add_type("image/webp", ".webp")
+
 app = Flask(__name__)
-app.secret_key = "sigmasigmaboy"
+
+
+def load_secret_key():
+    """The key that signs login cookies. Whoever knows it can make a cookie
+    that logs them in as anyone, so it's kept out of git: it comes from the
+    FRIENDSMAS_SECRET_KEY environment variable, or else from the file
+    .secret_key, which is made with a random key the first time.
+    (Changing the key logs everyone out, which does no harm.)"""
+    key = os.environ.get("FRIENDSMAS_SECRET_KEY")
+    if key:
+        return key
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".secret_key")
+    if not os.path.exists(path):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(secrets.token_hex(32))
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read().strip()
+
+app.secret_key = load_secret_key()
 app.json.sort_keys = False  # keep food categories (and preferences) in their saved order
 
 
@@ -26,11 +51,17 @@ def index():
 
 @app.route("/signup")
 def signup():
-    return render_template("signup.html", questions=secretsanta.load_questions())
+    return render_template("signup.html",
+                           questions=secretsanta.load_questions(),
+                           drawn=secretsanta.has_drawn())
 
 @app.route("/home")
 def home():
-    return render_template("home.html")
+    user = users.get_user_data(session.get("id"))
+    if not user:
+        return redirect("/")
+    # people sitting out Secret Santa don't get the snow globe
+    return render_template("home.html", santa=user["ss_participant"])
 
 @app.route("/people")
 def people():
@@ -80,6 +111,9 @@ def login_api():
 def signup_api():
     data = body()
     ss_participant = bool(data.get("ss_participant", False))
+    if ss_participant and secretsanta.has_drawn():
+        # they wouldn't be in the draw, so they'd never get a person
+        return error("Secret Santa names have already been drawn, but you can still sign up for food!", 400)
     try:
         # people sitting out Secret Santa don't get asked anything
         preferences = secretsanta.clean_answers(data.get("preferences", {})) if ss_participant else {}
@@ -92,6 +126,11 @@ def signup_api():
 
     session["id"] = id
     return jsonify(ok=True), 201
+
+@app.route("/api/logout", methods=["POST"])
+def logout_api():
+    session.clear()
+    return jsonify(ok=True)
 
 @app.route("/api/me", methods=["GET"])
 @login_required
@@ -132,6 +171,7 @@ def get_food():
     return jsonify({
         **food.get_food_data(),
         "names": users.get_names(),
+        "photos": users.get_photos(),
         "me": session["id"],
     })
 
@@ -159,5 +199,30 @@ def remove_food():
     return jsonify(ok=True)
 
 
+# ---------------------------------------------------------------
+# Every /api/ route runs while holding db.lock, one at a time. The server
+# answers several people at once, and without this two requests could change
+# the same data together (e.g. two sign-ups, or a dish added mid-save).
+# They're all quick, so nobody notices the wait. Pages, pictures and CSS
+# don't need it and still load side by side.
+# ---------------------------------------------------------------
+
+def one_at_a_time(route):
+    @wraps(route)
+    def wrapper(*args, **kwargs):
+        with db.lock:
+            return route(*args, **kwargs)
+    return wrapper
+
+for rule in app.url_map.iter_rules():
+    if rule.rule.startswith("/api/"):
+        app.view_functions[rule.endpoint] = one_at_a_time(app.view_functions[rule.endpoint])
+
+
 if __name__ == "__main__":
-    app.run(host="0.0.0.0",port=67)
+    # waitress is a real web server; app.run() is only meant for testing
+    # (Flask says so itself). Set FRIENDSMAS_PORT to use another port.
+    from waitress import serve
+    port = int(os.environ.get("FRIENDSMAS_PORT", 80))
+    print(f"Friendsmas is running on port {port}. Press Ctrl+C to stop.")
+    serve(app, host="0.0.0.0", port=port, threads=8)

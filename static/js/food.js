@@ -36,6 +36,7 @@
         const categories = (data.config && data.config.categories) || {};
         const lists = data.signup_list || {};
         const names = data.names || {};
+        const photos = data.photos || {};
 
         board.replaceChildren(...Object.entries(categories).map(([name, category]) => {
             const items = lists[name] || [];
@@ -50,7 +51,7 @@
 
             field(course, "empty").hidden = items.length > 0;
             field(course, "dishes").replaceChildren(
-                ...items.map((item) => drawDish(name, item, names, data.me))
+                ...items.map((item) => drawDish(name, item, names, photos, data.me))
             );
 
             const add = field(course, "add");
@@ -61,8 +62,9 @@
         }));
     }
 
-    function drawDish(category, item, names, me) {
+    function drawDish(category, item, names, photos, me) {
         const dish = cloneTemplate("dish-template");
+        setAvatar(dish.querySelector(".avatar"), photos[item.PersonId]);
 
         field(dish, "who").textContent = names[item.PersonId] || item.Name || "Someone";
         field(dish, "title").textContent = item.Title;

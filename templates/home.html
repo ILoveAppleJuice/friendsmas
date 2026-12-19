@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {#
   Home page: your Secret Santa person, hidden in a snow globe until tapped.
-  Route: render_template("home.html")
+  Route: render_template("home.html", santa=<are they doing Secret Santa?>)
   Script: static/js/home.js (loads GET /api/assignment)
 #}
-{% from "_macros.html" import globe_art %}
-{% block title %}Your Person · Friendsmas{% endblock %}
+{% from "_macros.html" import globe_art, party_details, SECRET_SANTA, GIFT_BUDGET %}
+{% set santa = santa and SECRET_SANTA %}
+{% block title %}{{ "Your Person" if santa else "Home" }} · Friendsmas{% endblock %}
 {% block body_class %}home{% endblock %}
 {% block nav %}{% include "_nav.html" %}{% endblock %}
 {% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}" defer></script>{% endblock %}
@@ -13,25 +14,43 @@
 {% block content %}
 <img class="garland" src="{{ url_for('static', filename='images/borderthing.png') }}" alt="">
 
-<h1 class="home__title">Your Person is…</h1>
+{{ party_details() }}
 
-{# Disabled until home.js has loaded the data #}
-<button type="button" class="globe" id="globe" aria-controls="reveal" aria-expanded="false" disabled>
-    {{ globe_art() }}
-    <span class="globe__plate" data-field="name">…</span>
-    <span class="visually-hidden">Shake the snow globe to reveal your person</span>
-</button>
-<p class="globe__hint" id="globe-hint" hidden>Tap the globe to shake it</p>
-<p class="home__note" id="home-note" hidden>Names get drawn once everyone has signed up. Check back soon!</p>
+{% if santa %}
+    <h1 class="home__title">Your Person is…</h1>
 
-<section class="reveal" id="reveal" hidden>
-    <h2 class="reveal__title" data-field="title"></h2>
-    <div data-field="prefs"></div>
-    <a class="btn btn--forest btn--block reveal__link" data-field="link" href="/people">See them on People</a>
-</section>
+    {# Disabled until home.js has loaded the data #}
+    <button type="button" class="globe" id="globe" aria-controls="reveal" aria-expanded="false" disabled>
+        {{ globe_art() }}
+        <span class="globe__plate" data-field="name">…</span>
+        <span class="visually-hidden">Shake the snow globe to reveal your person</span>
+    </button>
+    <p class="globe__hint" id="globe-hint" hidden>Tap the globe to shake it</p>
+    <p class="home__note" id="home-note" hidden></p>
+
+    {# Shows after the reveal. home.js points it at /people#person-<their id>,
+       and the People page scrolls to their card. #}
+    <div class="reveal" id="reveal" hidden>
+        <a class="btn btn--forest reveal__link" data-field="link" href="/people">See their preferences</a>
+    </div>
+{% elif not SECRET_SANTA %}
+    {# White Elephant year (SECRET_SANTA in _macros.html) #}
+    <h1 class="home__title">White Elephant</h1>
+    <div class="gift-game">
+        <span class="gift-game__icon" aria-hidden="true">🎁</span>
+        <p class="gift-game__text">Bring a wrapped <strong>{{ GIFT_BUDGET }}</strong> gift.</p>
+    </div>
+{% else %}
+    {# Sitting out Secret Santa: no globe, just the party and the food #}
+    <h1 class="home__title">poopmas</h1>
+    <p class="home__sitting-out">broke ahh</p>
+{% endif %}
 
 <div class="home__links">
     <a class="btn btn--berry" href="/people">People</a>
     <a class="btn btn--forest" href="/food">Food!</a>
 </div>
+
+{# For shared phones: log out so the next person can log in as themselves #}
+<p class="home__logout">Not <span data-field="me">you</span>? <button type="button" id="logout">Log out</button></p>
 {% endblock %}

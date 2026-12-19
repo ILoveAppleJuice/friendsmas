@@ -1,1 +1,14 @@
 venv/
+
+# Python's compiled files (made automatically, differ per machine)
+__pycache__/
+*.pyc
+
+# Live data: real people's names and preferences. Kept on the machine running
+# the site, not in git. data/templates/ IS kept: the app builds new files from it.
+data/*.json
+data/*.tmp
+data/backups/
+
+# Signs login cookies; anyone with it can log in as anyone (see app.py)
+.secret_key

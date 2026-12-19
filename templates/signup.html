@@ -7,23 +7,33 @@
   in app.py). They only show once "I'm in for Secret Santa" is switched on.
   Each answer field is named "q:<question text>"; signup.js strips the "q:".
 #}
+{% from "_macros.html" import SECRET_SANTA, GIFT_BUDGET %}
 {% block title %}Sign Up · Friendsmas{% endblock %}
 {% block body_class %}signup{% endblock %}
 {% block scripts %}<script src="{{ url_for('static', filename='js/signup.js') }}" defer></script>{% endblock %}
 
 {% block content %}
+{# `drawn` is True once the Secret Santa draw has happened #}
 <form class="sheet" id="signup-form">
     <h1 class="sheet__title">Sign Up</h1>
 
     <p class="flash" data-field="error" hidden></p>
 
+    {% if not SECRET_SANTA %}
+    {# White Elephant year: no Secret Santa switch, so the questions stay hidden (signup.js) #}
+    <!-- <p class="field__note signup__closed">We’re doing White Elephant this year: bring a wrapped {{ GIFT_BUDGET }} gift.</p> -->
+    {% elif drawn %}
+    {# The draw already happened, so new people can't join Secret Santa (app.py refuses it too) #}
+    <p class="field__note signup__closed">Secret Santa names have already been drawn, but you can still sign up for food!</p>
+    {% else %}
     <div class="field">
         <label class="toggle">
-            <span>I'm in for Secret Santa</span>
+            <span>Are you doing secret santa</span>
             <input type="checkbox" name="ss_participant">
         </label>
-        <p class="field__note">Not doing gifts? Leave this off and you can still sign up to bring food.</p>
+        <p class="field__note"></p>
     </div>
+    {% endif %}
 
     <div class="field">
         <label class="field__label" for="name">Your Name</label>

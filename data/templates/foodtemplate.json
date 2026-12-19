@@ -1,1 +1,20 @@
-{}
+{
+    "config": {
+        "categories": {
+            "Entrees": {
+                "goal": 2
+            },
+            "Sides": {
+                "goal": 6
+            },
+            "Desserts/Drinks/Other": {
+                "goal": 4
+            }
+        }
+    },
+    "signup_list": {
+        "Entrees": [],
+        "Sides": [],
+        "Desserts/Drinks/Other": []
+    }
+}

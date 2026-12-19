@@ -80,7 +80,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: scale(.96); }
-.btn--berry  { background: var(--berry);  color: var(--blush); }
+.btn--berry  { background: var(--berry);  color: #fff; }
 .btn--forest { background: var(--forest); color: #fff; }
 .btn--pine   { background: var(--pine);   color: #fff; }
 .btn--blush  { background: var(--blush);  color: var(--berry); }
@@ -140,6 +140,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
     box-shadow: 0 0 0 2px rgba(255, 255, 255, .35);
 }
 .avatar svg { width: 100%; height: 100%; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }  /* crops any shape of photo to the circle */
 
 /* ---------- Preference list ---------- */
 
@@ -177,7 +178,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: min(66vh, 500px);
+    height: min(66vh, 600px);
     min-height: 400px;
     padding: 0 1rem 22%;
     border-radius: 0 0 34px 34px;
@@ -248,6 +249,23 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .pill--leaf  { background: var(--leaf);  color: #fff; }
 
 .login { display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+.login__fields {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .7rem;
+    width: 100%;
+    animation: rise .3s ease both;   /* slides in when Log In is tapped */
+}
+.login__back {
+    padding: .3em .6em;
+    border: 0;
+    background: none;
+    color: var(--berry);
+    font-weight: 700;
+    font-size: .95rem;
+    cursor: pointer;
+}
 .login__label { font: 800 1.45rem/1.1 var(--font); color: var(--berry); }
 .login__input {
     width: 84%;
@@ -368,6 +386,7 @@ textarea.input { min-height: 5.5rem; resize: vertical; }
 .toggle input:checked::after { transform: translateX(18px); }
 
 .field__note { margin-top: .45rem; font-size: .82rem; color: var(--pine); opacity: .75; }
+.signup__closed { margin: 0 0 1.1rem; padding: .7rem .9rem; border-radius: 12px; background: rgba(255, 255, 255, .6); font-size: .9rem; font-weight: 600; opacity: 1; }
 
 .questions { animation: rise .35s ease both; }  /* fades in when the switch turns on */
 
@@ -382,6 +401,27 @@ textarea.input { min-height: 5.5rem; resize: vertical; }
 .home .page { background: var(--blush); padding-bottom: 2.5rem; }
 
 .garland { width: 108%; max-width: none; margin: .5rem -4% 0; }
+
+/* Where / When / Time strip at the top of Home (party_details() in _macros.html) */
+.party {
+    display: flex;
+    width: min(92%, 380px);
+    margin: .6rem auto 0;
+    border-radius: 14px;
+    background: var(--cream);
+    box-shadow: 0 6px 16px rgba(134, 36, 36, .14);
+    text-align: center;
+}
+.party > div { flex: 1 1 auto; padding: .55rem .4rem; }
+.party > div + div { border-left: 2px dashed rgba(134, 36, 36, .18); }
+.party dt {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--berry);
+}
+.party dd { margin: .1rem 0 0; font-weight: 800; font-size: .98rem; color: var(--pine); white-space: nowrap; }
 
 .home__title {
     margin: 1.2rem 0 1.4rem;
@@ -457,18 +497,40 @@ textarea.input { min-height: 5.5rem; resize: vertical; }
 }
 @keyframes pulse { 50% { opacity: .45; } }
 
-.reveal {
-    width: min(88%, 360px);
-    margin: 1.6rem auto 0;
-    padding: 1.1rem 1.2rem 1.2rem;
-    border-radius: 16px;
-    background: var(--cream);
-    box-shadow: 0 10px 24px rgba(134, 36, 36, .18);
+.reveal {                      /* the "See their preferences" button, after the reveal */
+    display: flex;
+    justify-content: center;
+    margin-top: 1.4rem;
     animation: rise .5s ease both;
 }
-.reveal__title { margin-bottom: .8rem; font: 800 1.15rem/1.2 var(--font); color: var(--berry); }
-.reveal__link { margin-top: 1.1rem; }
+.reveal__link { padding: 1em 1.8em; font-size: 1rem; box-shadow: 0 8px 18px rgba(29, 92, 18, .3); }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+.home__sitting-out {
+    width: min(86%, 340px);
+    margin: 0 auto 1.6rem;
+    color: var(--berry-deep);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.45;
+}
+
+.home__logout {
+    margin: 1.6rem 0 1rem;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--berry-deep);
+}
+.home__logout button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--berry);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
 
 .home__note {
     width: min(84%, 340px);
@@ -654,3 +716,25 @@ textarea.input { min-height: 5.5rem; resize: vertical; }
 .dish-dialog__title { margin-bottom: 1.1rem; font: 800 1.35rem/1.2 var(--font); color: var(--pine); }
 .dish-dialog .field { margin-bottom: 1.1rem; }
 .dish-dialog__actions { display: flex; justify-content: flex-end; gap: .6rem; }
+
+/* White Elephant note on Home (SECRET_SANTA = false in _macros.html) */
+.gift-game {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    width: min(88%, 340px);
+    margin: 0 auto 1.6rem;
+    padding: .9rem 1.1rem;
+    border-radius: 16px;
+    background: var(--cream);
+    box-shadow: 0 6px 16px rgba(134, 36, 36, .14);
+}
+.gift-game__icon { font-size: 2rem; line-height: 1; }
+.gift-game__text { margin: 0; color: var(--pine); font-weight: 600; line-height: 1.4; }
+.gift-game__text strong { color: var(--berry-deep); font-weight: 800; white-space: nowrap; }
+
+/* White Elephant year: no preferences, so each card is just a photo and a name */
+.people__list[data-santa="off"] .person { grid-template-areas: "av name"; align-items: center; padding-bottom: .65rem; }
+.people__list[data-santa="off"] .person__avatar { margin-top: 0; }
+.people__list[data-santa="off"] .person__name { margin: 0; text-align: left; }
+.people__list[data-santa="off"] .person__body { display: none; }

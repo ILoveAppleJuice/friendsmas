@@ -4,7 +4,7 @@
   Script: static/js/people.js (loads GET /api/people)
   The <template> below is one person's card; people.js copies it per person.
 #}
-{% from "_macros.html" import avatar %}
+{% from "_macros.html" import avatar, SECRET_SANTA %}
 {% block title %}People · Friendsmas{% endblock %}
 {% block body_class %}people{% endblock %}
 {% block nav %}{% include "_nav.html" %}{% endblock %}
@@ -17,7 +17,8 @@
     <img src="{{ url_for('static', filename='images/gingerbread.png') }}" width="83" height="97" alt="">
 </header>
 
-<div class="people__list" id="people-list">
+{# data-santa: people.js only shows preferences in a Secret Santa year #}
+<div class="people__list" id="people-list" data-santa="{{ 'on' if SECRET_SANTA else 'off' }}">
     <p class="empty">Loading…</p>
 </div>
 

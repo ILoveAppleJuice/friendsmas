@@ -1,6 +1,8 @@
 from db import db
 import users
+import os
 import random
+import sys
 import time
 import json
 
@@ -23,6 +25,11 @@ def get_participants():
     return ret
 
 def assign_people(ids:list[str]):
+    # With 0 or 1 people there's no way to avoid drawing yourself, and the
+    # loop below would spin forever.
+    if len(ids) < 2:
+        raise ValueError(f"Need at least 2 people doing Secret Santa to draw (there are {len(ids)}).")
+
     valid = False
     while not valid:
         pairs = list(zip(
@@ -37,6 +44,7 @@ def assign_people(ids:list[str]):
             
     if len(ss_db.get_data()) > 0:
         #create a backup
+        os.makedirs("./data/backups", exist_ok=True)
         with open(f"./data/backups/{time.time()}.json", 'w', encoding='utf-8') as f:
             json.dump(ss_db.get_data(), f, ensure_ascii=False, indent=4)
 
@@ -44,6 +52,15 @@ def assign_people(ids:list[str]):
     for pair in pairs:
         ss_db.get_data()["assignments"][pair[0]] = pair[1]
     ss_db.save()
+
+def do_thing():
+    assign_people(get_participants())
+
+def has_drawn():
+    """True once the draw has happened. Sign-ups for Secret Santa close then,
+    because a new person wouldn't be in it (see signup_api in app.py)."""
+    ss_db.reload()
+    return bool(ss_db.get_data().get("assignments"))
 
 def get_assignment(id):
     """returns the id of the person `id` is buying for, or None before the draw"""
@@ -53,7 +70,7 @@ def get_assignment(id):
 def get_assigned_person(id):
     """public profile of the person `id` is buying for, or None before the draw"""
     target = users.get_user_data(get_assignment(id))
-    return users.public_profile(target) if target else None
+    return users.public_profile(target, users.get_photo(target["id"])) if target else None
 
 
 # ---------------------------------------------------------------
@@ -93,3 +110,26 @@ def clean_answers(answers):
         if answer:
             preferences[q["question"]] = answer
     return preferences
+
+if __name__ == "__main__":
+    # Run the draw:  python secretsanta.py   (from the project folder)
+    # The site can stay running; it picks up the new draw by itself.
+    ids = get_participants()
+    print(f"{len(ids)} people are doing Secret Santa:")
+    for id in ids:
+        print("  " + users.get_user_data(id)["name"])
+
+    if has_drawn():
+        print("\nThe draw has ALREADY happened. Drawing again gives everyone a new person,")
+        print("so anyone who already looked will have seen the wrong one.")
+        print("(The old draw is saved in data/backups/.)")
+        if input('Type "redraw" to do it anyway: ').strip().lower() != "redraw":
+            sys.exit("Cancelled. Nothing changed.")
+    elif input("\nDraw now? (y/n): ").strip().lower() != "y":
+        sys.exit("Cancelled. Nothing changed.")
+
+    try:
+        assign_people(ids)
+    except ValueError as e:
+        sys.exit(str(e))
+    print("Done! Everyone can see their person on the site now.")
